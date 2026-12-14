@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimulaRedes</title>
+  <link rel="stylesheet" href="css/estilos.css?v=11" />
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">
+      <h1>SimulaRedes</h1>
+      <p>Cómo viaja un mensaje y qué hace cada protocolo</p>
+    </div>
+    <nav class="navegacion" id="nav" aria-label="Módulos"></nav>
+  </header>
+
+  <main class="contenido">
+    <!-- Qué caso se está viendo y para qué -->
+    <section class="cabecera-caso">
+      <div class="cabecera-texto">
+        <p class="antetitulo" id="antetitulo"></p>
+        <h2 id="titulo">TCP: flujo de bytes</h2>
+        <p class="objetivo" id="objetivo"></p>
+      </div>
+      <div class="segmentado" id="escenarios" role="group" aria-label="Escenario"></div>
+    </section>
+
+    <div class="grilla">
+      <!-- Paso 1: configurar y simular -->
+      <aside class="lateral">
+        <div class="panel panel-controles">
+          <h2><span class="paso-num">1</span>Configura el caso</h2>
+          <div id="controles"></div>
+          <button class="btn btn-primario" id="btn-simular">Simular</button>
+          <button class="btn-enlace" id="btn-enlace" type="button">Copiar enlace de este caso</button>
+          <p class="nota" id="ayuda-enlace" aria-live="polite"></p>
+        </div>
+
+        <details class="panel panel-plegable panel-prediccion" id="panel-prediccion">
+          <summary>
+            Predice antes de simular
+            <span class="insignia" id="insignia-prediccion">Próximamente</span>
+          </summary>
+          <p class="bloqueo-nota" id="bloqueo-nota">Más adelante vas a responder estas preguntas antes de ver el resultado.</p>
+          <div id="preguntas"></div>
+          <div id="panel-veredicto" hidden></div>
+        </details>
+
+        <div class="panel panel-codigo" id="panel-codigo" hidden>
+          <h2>Programas del caso</h2>
+          <p class="nota">Opcional: descárgalos para leerlos con calma.</p>
+          <div class="descargas" id="descargas"></div>
+        </div>
+      </aside>
+
+      <!-- Paso 2 y 3: observar y entender -->
+      <section class="columna">
+        <div class="panel escenario">
+          <h2><span class="paso-num">2</span>Observa el viaje</h2>
+          <svg id="red" viewBox="0 0 970 440" role="img"
+               aria-label="Red con el cliente, dos routers, el servidor y el servidor DNS. Los paquetes se mueven por los enlaces."></svg>
+          <p class="ahora" id="ahora" aria-live="polite"></p>
+          <div class="reproduccion">
+            <button class="btn btn-chico" id="btn-play" disabled>Reproducir</button>
+            <button class="btn btn-chico" id="btn-atras" disabled aria-label="Evento anterior">◀</button>
+            <input type="range" id="scrub" min="0" max="0" value="0" step="1" aria-label="Posición en la simulación" disabled />
+            <button class="btn btn-chico" id="btn-adelante" disabled aria-label="Evento siguiente">▶</button>
+            <label class="velocidad">
+              <span>Velocidad</span>
+              <select id="velocidad">
+                <option value="0.18">Lenta</option>
+                <option value="0.4" selected>Normal</option>
+                <option value="1.4">Rápida</option>
+              </select>
+            </label>
+          </div>
+          <p class="analogia">
+            <strong>Cómo funciona:</strong> la caja es una analogía. Un paquete real no es un objeto:
+            el router no lo abre, lee la dirección y lo pone en el cable siguiente.
+            Usa <kbd>←</kbd> <kbd>→</kbd> para ir salto a salto y <kbd>Espacio</kbd> para pausar.
+          </p>
+        </div>
+
+        <div class="dupla">
+          <div class="panel panel-recorrido">
+            <h2><span class="paso-num">3</span>Recorrido del paquete</h2>
+            <ol id="diagrama"></ol>
+          </div>
+
+          <div class="panel panel-detalle">
+            <h2>Qué lleva</h2>
+            <div id="detalle"></div>
+          </div>
+        </div>
+
+        <details class="panel panel-plegable panel-limites" open>
+          <summary>Dónde esta simulación simplifica</summary>
+          <div id="limites"></div>
+        </details>
+      </section>
+    </div>
+
+    <p class="pie"><span id="marcador"></span> Simulado: sin tráfico real. Los tiempos son ilustrativos.</p>
+  </main>
+
+  <script src="js/motor/bytes.js"></script>
+  <script src="js/motor/ethernet.js"></script>
+  <script src="js/motor/ipv4.js"></script>
+  <script src="js/motor/transporte.js"></script>
+  <script src="js/motor/aplicacion.js"></script>
+  <script src="js/motor/red.js"></script>
+  <script src="js/motor/modulo1-udp.js"></script>
+  <script src="js/motor/modulo1-tcp.js"></script>
+  <script src="js/motor/modulo2.js"></script>
+  <script src="js/motor/modulo3.js"></script>
+  <script src="js/modulos.js"></script>
+  <script src="js/ui/escenario.js?v=11"></script>
+  <script src="js/ui/app.js?v=11"></script>
+</body>
+</html>
