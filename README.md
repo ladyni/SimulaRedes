@@ -5,10 +5,9 @@ El estudiante configura un caso y simula. El paso de predecir el resultado está
 en la página, bloqueado hasta más adelante. Mientras corre, se ve el mensaje
 viajar salto a salto por la red.
 
-Sigue el patrón de `plataforma/` (el viaje del paquete) y de `simulador-http/`
-(predecir antes de observar, y declarar en cada pantalla dónde la simulación no
-es fiel). No tiene servidor ni dependencias.
 
+Predecir antes de observar, y declarar en cada pantalla dónde la simulación no
+es fiel
 ## Cómo ejecutar
 
 ```bash
@@ -63,7 +62,7 @@ lo recorre sin las pausas.
 Cada campo que se muestra se construye de verdad: checksums IPv4, TCP y UDP,
 CRC-32 de la trama, números de secuencia que cuentan bytes, TTL que decrementa
 en cada salto. `pruebas.js` recorre las combinaciones de parámetros y comprueba
-esos invariantes, más uno heredado de `simulador-http`: toda opción que se
+esos invariantes, toda opción que se
 ofrece para predecir es alcanzable, y la respuesta correcta siempre está entre
 las opciones.
 
