@@ -74,6 +74,51 @@
     texto(puerta.x - ux * 28, caja.y + caja.h + 14, 'socket', 'socket-nombre', g);
   }
 
+  /* Leyenda flotante que explica, al pasar el mouse o con el teclado,
+     qué hace cada equipo de la red. */
+  let leyenda = null;
+  function asegurarLeyenda() {
+    if (leyenda) return leyenda;
+    leyenda = document.createElement('div');
+    leyenda.className = 'nodo-leyenda';
+    leyenda.setAttribute('role', 'tooltip');
+    leyenda.hidden = true;
+    document.body.appendChild(leyenda);
+    return leyenda;
+  }
+
+  function mostrarLeyenda(g, nodo) {
+    const caja = asegurarLeyenda();
+    caja.innerHTML = '';
+    const titulo = document.createElement('strong');
+    titulo.textContent = nodo.nombre;
+    const cuerpo = document.createElement('span');
+    cuerpo.textContent = nodo.descripcion;
+    caja.appendChild(titulo);
+    caja.appendChild(cuerpo);
+    caja.hidden = false;
+
+    const r = g.getBoundingClientRect();
+    const t = caja.getBoundingClientRect();
+    let left = r.left + r.width / 2 - t.width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - t.width - 8));
+    let top = r.top - t.height - 10;
+    if (top < 8) top = r.bottom + 10;
+    caja.style.left = Math.round(left) + 'px';
+    caja.style.top = Math.round(top) + 'px';
+  }
+
+  function ocultarLeyenda() {
+    if (leyenda) leyenda.hidden = true;
+  }
+
+  function conectarLeyenda(g, nodo) {
+    g.addEventListener('mouseenter', () => mostrarLeyenda(g, nodo));
+    g.addEventListener('mouseleave', ocultarLeyenda);
+    g.addEventListener('focus', () => mostrarLeyenda(g, nodo));
+    g.addEventListener('blur', ocultarLeyenda);
+  }
+
   function dibujarRed() {
     const enlaces = crear('g', { id: 'enlaces' });
     N.ENLACES.forEach(e => {
@@ -91,12 +136,17 @@
 
     Object.entries(CAJAS).forEach(([id, caja]) => {
       const nodo = N.NODOS[id];
-      const g = crear('g', { class: 'nodo nodo-' + nodo.tipo, 'data-nodo': id });
+      const g = crear('g', {
+        class: 'nodo nodo-' + nodo.tipo, 'data-nodo': id,
+        tabindex: '0', role: 'img',
+        'aria-label': nodo.descripcion ? `${nodo.nombre}: ${nodo.descripcion}` : nodo.nombre
+      });
       crear('rect', { x: caja.x, y: caja.y, width: caja.w, height: caja.h, rx: 8, class: 'nodo-cuerpo' }, g);
       texto(caja.x + caja.w / 2, caja.y + 22, nodo.nombre, 'nodo-nombre', g);
       nodo.interfaces.forEach((interfaz, i) => {
         texto(caja.x + caja.w / 2, caja.y + 40 + i * 15, interfaz.ip, 'nodo-ip', g);
       });
+      if (nodo.descripcion) conectarLeyenda(g, nodo);
       dibujarSocket(id, caja);
     });
 

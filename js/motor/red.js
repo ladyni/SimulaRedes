@@ -12,6 +12,7 @@
   const NODOS = {
     cliente: {
       nombre: 'Cliente', tipo: 'host',
+      descripcion: 'Inicia la conexión: abre el socket, arma el mensaje y lo envía. También recibe las respuestas del servidor.',
       interfaces: [{ nombre: 'eth0', ip: '192.168.1.10', mac: '02:00:00:00:01:0A', red: '192.168.1.0/24' }],
       rutas: [
         { destino: '192.168.1.0/24', via: null, interfaz: 'eth0' },
@@ -20,6 +21,7 @@
     },
     r1: {
       nombre: 'Router R1', tipo: 'router',
+      descripcion: 'Router de tu red local. Lee la IP de destino, resta 1 al TTL y reenvía el paquete hacia R2 por la interfaz correcta.',
       interfaces: [
         { nombre: 'eth0', ip: '192.168.1.1', mac: '02:00:00:00:01:01', red: '192.168.1.0/24' },
         { nombre: 'eth1', ip: '198.51.100.1', mac: '02:00:00:00:02:01', red: '198.51.100.0/30' }
@@ -32,6 +34,7 @@
     },
     r2: {
       nombre: 'Router R2', tipo: 'router',
+      descripcion: 'Router del lado del servidor. Según la IP de destino, resta 1 al TTL y reenvía el paquete al tramo final: al servidor o al DNS.',
       interfaces: [
         { nombre: 'eth0', ip: '198.51.100.2', mac: '02:00:00:00:02:02', red: '198.51.100.0/30' },
         { nombre: 'eth1', ip: '203.0.113.1', mac: '02:00:00:00:03:01', red: '203.0.113.0/24' }
@@ -44,6 +47,7 @@
     },
     servidor: {
       nombre: 'Servidor', tipo: 'host',
+      descripcion: 'Escucha en su puerto, recibe el mensaje del cliente y le envía la respuesta de vuelta.',
       interfaces: [{ nombre: 'eth0', ip: '203.0.113.50', mac: '02:00:00:00:03:32', red: '203.0.113.0/24' }],
       rutas: [
         { destino: '203.0.113.0/24', via: null, interfaz: 'eth0' },
@@ -52,6 +56,7 @@
     },
     dns: {
       nombre: 'Servidor DNS', tipo: 'host',
+      descripcion: 'Responde consultas de nombres: traduce un dominio (ej. ejemplo.com) a su dirección IP.',
       interfaces: [{ nombre: 'eth0', ip: '203.0.113.53', mac: '02:00:00:00:03:35', red: '203.0.113.0/24' }],
       rutas: [
         { destino: '203.0.113.0/24', via: null, interfaz: 'eth0' },

@@ -114,16 +114,29 @@ summary:focus-visible,
 .cabecera-caso .objetivo { margin: 0; max-width: 62rem; color: var(--color-texto); }
 .cabecera-caso .segmentado { flex: 0 1 auto; min-width: 18rem; background: #fff; box-shadow: var(--sombra); }
 
+/* Izquierda: simulador + configuración.  Derecha: lo que pasa "detrás", siempre a la vista */
 .grilla {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 1rem;
   align-items: start;
 }
 
-.columna { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
-.lateral { display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 4.6rem; }
-.dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.principal { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+
+.tablero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 4.6rem;
+  min-width: 0;
+}
+.tablero-nota {
+  margin: -0.2rem 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
 
 .panel {
   background: var(--color-panel);
@@ -238,7 +251,27 @@ h4 { margin: 0.8rem 0 0.25rem; font-size: 0.82rem; color: var(--color-texto-suav
 .nodo.recibe .nodo-cuerpo { stroke-width: 4; }
 .nodo.reenvia .nodo-cuerpo { stroke-width: 4; }
 
+.nodo { cursor: help; }
 .nodo-cuerpo { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+.nodo:hover .nodo-cuerpo,
+.nodo:focus-visible .nodo-cuerpo { stroke-width: 3.5; }
+
+/* Leyenda flotante de cada equipo */
+.nodo-leyenda {
+  position: fixed;
+  z-index: 50;
+  max-width: 250px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35);
+  pointer-events: none;
+}
+.nodo-leyenda[hidden] { display: none; }
+.nodo-leyenda strong { display: block; margin-bottom: 0.2rem; font-size: 0.83rem; color: #fbbf24; }
 .nodo.activo .nodo-cuerpo { stroke-width: 3.5; }
 .nodo-router .nodo-cuerpo { fill: #ccfbf1; stroke: #0f766e; }
 .nodo[data-nodo="servidor"] .nodo-cuerpo { fill: #fef3c7; stroke: #d97706; }
@@ -454,14 +487,23 @@ kbd {
 
 .pie { margin: 0; font-size: 0.75rem; color: var(--color-texto-suave); font-style: italic; }
 
-@media (max-width: 1180px) {
-  .dupla { grid-template-columns: 1fr; }
+@media (max-width: 1080px) {
+  /* Pantallas medianas: todo en una columna; el tablero pasa debajo en dos columnas */
+  .grilla { grid-template-columns: 1fr; }
+  .tablero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+    align-items: start;
+  }
 }
 
 @media (max-width: 900px) {
-  .grilla { grid-template-columns: 1fr; }
-  .lateral { position: static; }
   .cabecera-caso .segmentado { min-width: 0; width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .tablero { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
